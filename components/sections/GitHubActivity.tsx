@@ -40,7 +40,7 @@ export function GitHubActivity({ repositories }: GitHubActivityProps) {
           description={t("Public repositories from GitHub")}
         />
 
-        <div className={styles.panel} data-reveal>
+        <div className={styles.panel} data-reveal data-animate>
           <div className={styles.header}>
             <p className={styles.account}>
               <GitHubIcon />

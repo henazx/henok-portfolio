@@ -70,6 +70,7 @@ export function AuthGate() {
   return (
     <div
       className={styles.overlay}
+      data-animate
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) cancelAuth();
       }}

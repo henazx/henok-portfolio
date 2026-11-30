@@ -93,6 +93,7 @@ export function ProjectLightboxDialog({
   return (
     <div
       className={styles.overlay}
+      data-animate
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

@@ -223,6 +223,7 @@ export function ContactForm() {
         type="submit"
         className={`btn btn-primary ${styles.submit}`}
         disabled={status === "submitting"}
+        data-animate
       >
         {status === "submitting" ? (
           <>

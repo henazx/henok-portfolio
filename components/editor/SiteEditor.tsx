@@ -1241,6 +1241,7 @@ export function SiteEditor() {
                 : ""
           }`}
           role="status"
+          data-animate
         >
           {publishError ? (
             <PublishErrorBanner
@@ -1281,6 +1282,7 @@ export function SiteEditor() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="site-editor-title"
+          data-animate
         >
           <div className={styles.panelHeader}>
             <div>

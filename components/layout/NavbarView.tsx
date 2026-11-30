@@ -191,6 +191,7 @@ export function NavbarView({ profile, navigation }: NavbarViewProps) {
           className={styles.mobilePanel}
           ref={menuRef}
           role="dialog"
+          data-animate
           aria-modal="true"
           aria-label={t("Mobile navigation")}
         >

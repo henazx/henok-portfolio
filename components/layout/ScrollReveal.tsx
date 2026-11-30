@@ -8,8 +8,8 @@ import { useEffect } from "react";
  * visitor prefers reduced motion, so this is a purely progressive enhancement.
  */
 export function ScrollReveal() {
-  // Decorative CSS animations keep running in background tabs in some
-  // browsers. Pause the whole backdrop while the document is hidden.
+  // Remaining CSS animations keep running in background tabs in some browsers.
+  // The document-level flag lets every animated layer pause while hidden.
   useEffect(() => {
     const root = document.documentElement;
     const syncVisibility = () => {
@@ -25,6 +25,63 @@ export function ScrollReveal() {
     return () => {
       document.removeEventListener("visibilitychange", syncVisibility);
       root.removeAttribute("data-document-hidden");
+    };
+  }, []);
+
+  // Any element marked `data-animate` pauses its animations while it is outside
+  // the viewport. Only interactive entrances and loading states carry the mark;
+  // static colour washes need no animation at all.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const animated = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-animate]"),
+    );
+    if (animated.length === 0) return;
+
+    const registered = new WeakSet<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.removeAttribute("data-animation-paused");
+          } else {
+            entry.target.setAttribute("data-animation-paused", "");
+          }
+        }
+      },
+      { threshold: 0.01 },
+    );
+
+    const register = (element: Element) => {
+      if (registered.has(element)) return;
+      registered.add(element);
+      observer.observe(element);
+    };
+
+    for (const element of animated) {
+      register(element);
+    }
+
+    // Filter changes and dialogs create new animated nodes after the first
+    // observation pass. Keep them under the same off-screen pause rule.
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.matches("[data-animate]")) register(node);
+          node.querySelectorAll("[data-animate]").forEach(register);
+        }
+      }
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      for (const element of animated) {
+        element.removeAttribute("data-animation-paused");
+      }
     };
   }, []);
 

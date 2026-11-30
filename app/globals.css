@@ -665,30 +665,20 @@ html[data-theme="light"] [data-glow]::after {
 
 .glass-1 {
   background: var(--glass-1-bg);
+  background-position: 50% 50%;
   box-shadow:
     var(--glass-inner),
     var(--glass-shadow);
-  animation: liquidGlassFlow 26s ease-in-out infinite alternate;
 }
 
 .glass-2 {
   background: var(--glass-2-bg);
-  animation: liquidGlassFlow 32s ease-in-out infinite alternate-reverse;
+  background-position: 50% 50%;
 }
 
 .glass-3 {
   background: var(--glass-3-bg);
   box-shadow: var(--glass-inner-soft);
-}
-
-@keyframes liquidGlassFlow {
-  from {
-    background-position: 12% 12%;
-  }
-
-  to {
-    background-position: 88% 88%;
-  }
 }
 
 /* A thin specular line along the top edge, like light catching a bevel. */
@@ -960,13 +950,20 @@ html.reveal-ready [data-reveal].is-revealed {
 
   .glass-1,
   .glass-2 {
-    animation: none;
     background-position: 50% 50%;
   }
 }
 
-/* Stop the liquid sheen from repainting when the tab is hidden. */
-html[data-document-hidden="true"] .glass-1,
-html[data-document-hidden="true"] .glass-2 {
+/* Remaining animations pause while the tab is hidden or their section leaves
+   the viewport. The observer marks only elements that actually animate. */
+html[data-document-hidden="true"] *,
+html[data-document-hidden="true"] *::before,
+html[data-document-hidden="true"] *::after,
+[data-animation-paused],
+[data-animation-paused] *,
+[data-animation-paused]::before,
+[data-animation-paused] *::before,
+[data-animation-paused]::after,
+[data-animation-paused] *::after {
   animation-play-state: paused !important;
 }

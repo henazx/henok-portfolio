@@ -73,7 +73,7 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
         </p>
       </div>
 
-      <div className={styles.grid} key={filter}>
+      <div className={styles.grid} key={filter} data-animate>
         {visibleProjects.map((project, index) => {
           const featured = filter === "All" && Boolean(project.demo);
           const featuredCount =
