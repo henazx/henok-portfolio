@@ -1,62 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowUpRight, Loader2, Star } from "lucide-react";
 
 import { useEditor } from "@/components/editor/ContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { PublicRepository } from "@/types";
 import styles from "./GitHubActivity.module.css";
 
-interface PublicRepository {
-  id: number;
-  name: string;
-  description: string | null;
-  href: string;
-  language: string | null;
-  updatedAt: string;
-  stars: number;
-  fork: boolean;
+interface GitHubActivityProps {
+  /** `undefined` while the server feed is streaming; `null` means it failed. */
+  repositories?: PublicRepository[] | null;
 }
 
-type Status = "loading" | "ready" | "error";
-
-export function GitHubActivity() {
+export function GitHubActivity({ repositories }: GitHubActivityProps) {
   const { content } = useEditor();
   const { language, t } = useLanguage();
-  const [status, setStatus] = useState<Status>("loading");
-  const [repositories, setRepositories] = useState<PublicRepository[]>([]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function load() {
-      try {
-        const response = await fetch("/api/github", {
-          signal: controller.signal,
-        });
-        const payload = (await response.json()) as {
-          ok?: boolean;
-          repositories?: PublicRepository[];
-        };
-
-        if (!response.ok || !payload.ok) {
-          setStatus("error");
-          return;
-        }
-
-        setRepositories(Array.isArray(payload.repositories) ? payload.repositories : []);
-        setStatus("ready");
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setStatus("error");
-      }
-    }
-
-    void load();
-    return () => controller.abort();
-  }, []);
+  const loading = repositories === undefined;
+  const failed = repositories === null;
+  const items = loading || failed ? [] : repositories;
 
   function formatDate(value: string) {
     const date = new Date(value);
@@ -95,28 +58,28 @@ export function GitHubActivity() {
             </a>
           </div>
 
-          {status === "loading" ? (
+          {loading ? (
             <p className={styles.state} role="status">
               <Loader2 className={styles.spinner} aria-hidden="true" />
               {t("Loading repositories…")}
             </p>
           ) : null}
 
-          {status === "error" ? (
+          {failed ? (
             <p className={styles.state} role="status">
               {t("Could not load GitHub repositories.")}
             </p>
           ) : null}
 
-          {status === "ready" && repositories.length === 0 ? (
+          {!loading && !failed && items.length === 0 ? (
             <p className={styles.state} role="status">
               {t("No public repositories available.")}
             </p>
           ) : null}
 
-          {repositories.length > 0 ? (
+          {items.length > 0 ? (
             <ul className={styles.list} aria-label={t("Public repositories from GitHub")}>
-              {repositories.map((repository) => (
+              {items.map((repository) => (
                 <li key={repository.id}>
                   <article className={styles.repo}>
                     <div className={styles.repoTop}>

@@ -15,7 +15,7 @@ import {
 
 import { useEditor } from "@/components/editor/ContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { TechEcosystem } from "@/components/interaction/TechEcosystem";
+import { TechEcosystemLoader } from "@/components/interaction/TechEcosystemLoader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { findProjectsForSkill } from "@/lib/skills";
 import type { SkillIcon } from "@/types";
@@ -86,7 +86,7 @@ export function Skills() {
         </div>
 
         <div data-reveal>
-          <TechEcosystem />
+          <TechEcosystemLoader />
         </div>
 
         <div

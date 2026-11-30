@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Generated variants are immutable for a given source URL and query.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // The largest layout column is well below 4K; avoid generating unused files.
+    deviceSizes: [384, 640, 750, 828, 1080, 1200, 1600, 1920, 2048],
   },
   async redirects() {
     return [

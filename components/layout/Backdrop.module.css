@@ -457,20 +457,37 @@
 /* Smaller blur radii keep the same motion legible without the mobile GPU cost. */
 @media (max-width: 640px) {
   .ribbon {
-    filter: blur(32px);
+    filter: blur(20px);
   }
 
   .halo {
-    filter: blur(44px);
+    filter: blur(28px);
   }
 
   .sweep {
-    filter: blur(14px);
+    filter: blur(8px);
   }
 
   .orb,
   .ribbon,
   .motes {
     will-change: auto;
+  }
+
+  /* Keep one static colour wash on phones; the layered moving field is the
+     largest source of style and paint work during initial load. */
+  .ribbon,
+  .halo,
+  .beam,
+  .sweep,
+  .motes,
+  .star,
+  .grid,
+  .noise {
+    display: none;
+  }
+
+  .orb {
+    animation: none;
   }
 }

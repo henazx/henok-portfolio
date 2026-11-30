@@ -46,6 +46,17 @@ export interface EducationEntry {
   detail?: string;
 }
 
+export interface PublicRepository {
+  id: number;
+  name: string;
+  description: string | null;
+  href: string;
+  language: string | null;
+  updatedAt: string;
+  stars: number;
+  fork: boolean;
+}
+
 export interface CertificationEntry {
   name: string;
   issuer: string;

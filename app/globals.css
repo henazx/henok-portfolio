@@ -915,8 +915,20 @@ html.reveal-ready [data-reveal].is-revealed {
 @media (max-width: 720px) {
   :root,
   :root[data-theme="light"] {
-    --glass-blur: 16px;
-    --glass-saturate: 150%;
+    --glass-blur: 10px;
+    --glass-saturate: 140%;
+  }
+
+  .glass-1,
+  .glass-2 {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  /* Skip layout and paint work for sections that are still far off-screen. */
+  .section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
   }
 }
 

@@ -33,70 +33,90 @@ export function ScrollReveal() {
       return;
     }
 
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    );
+    let cleanup = () => {};
 
-    if (elements.length === 0) {
-      return;
-    }
+    const setup = () => {
+      const elements = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-reveal]"),
+      );
 
-    const root = document.documentElement;
-    root.classList.add("reveal-ready");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-
-    const registered = new WeakSet<Element>();
-
-    const register = (element: Element, immediate = false) => {
-      if (registered.has(element)) return;
-      registered.add(element);
-
-      // Editor updates create entirely new nodes. Reveal those immediately so
-      // changing one item can never leave the replacement cards stuck in the
-      // hidden pre-reveal state.
-      if (immediate || element.getBoundingClientRect().bottom < 0) {
-        element.classList.add("is-revealed");
+      if (elements.length === 0) {
         return;
       }
 
-      observer.observe(element);
+      const root = document.documentElement;
+      root.classList.add("reveal-ready");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      );
+
+      const registered = new WeakSet<Element>();
+
+      const register = (element: Element, immediate = false) => {
+        if (registered.has(element)) return;
+        registered.add(element);
+
+        // Editor updates create entirely new nodes. Reveal those immediately so
+        // changing one item can never leave the replacement cards stuck in the
+        // hidden pre-reveal state.
+        if (immediate || element.getBoundingClientRect().bottom < 0) {
+          element.classList.add("is-revealed");
+          return;
+        }
+
+        observer.observe(element);
+      };
+
+      for (const element of elements) {
+        register(element);
+      }
+
+      // The private editor can add or replace content after mount. Newly rendered
+      // [data-reveal] elements must join the same observer, otherwise they inherit
+      // the hidden pre-reveal style forever and look as though they disappeared.
+      const mutations = new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (!(node instanceof Element)) continue;
+            if (node.matches("[data-reveal]")) register(node, true);
+            node.querySelectorAll("[data-reveal]").forEach((element) =>
+              register(element, true),
+            );
+          }
+        }
+      });
+
+      mutations.observe(document.body, { childList: true, subtree: true });
+
+      cleanup = () => {
+        observer.disconnect();
+        mutations.disconnect();
+        root.classList.remove("reveal-ready");
+      };
     };
 
-    for (const element of elements) {
-      register(element);
+    // Reveal setup reads layout for every marked element; keep that off the
+    // critical path so first paint and hydration are not blocked by it.
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(setup, { timeout: 1200 });
+      return () => {
+        window.cancelIdleCallback(idleId);
+        cleanup();
+      };
     }
 
-    // The private editor can add or replace content after mount. Newly rendered
-    // [data-reveal] elements must join the same observer, otherwise they inherit
-    // the hidden pre-reveal style forever and look as though they disappeared.
-    const mutations = new MutationObserver((records) => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (!(node instanceof Element)) continue;
-          if (node.matches("[data-reveal]")) register(node, true);
-          node.querySelectorAll("[data-reveal]").forEach((element) =>
-            register(element, true),
-          );
-        }
-      }
-    });
-
-    mutations.observe(document.body, { childList: true, subtree: true });
-
+    const timer = setTimeout(setup, 1);
     return () => {
-      observer.disconnect();
-      mutations.disconnect();
-      root.classList.remove("reveal-ready");
+      clearTimeout(timer);
+      cleanup();
     };
   }, []);
 

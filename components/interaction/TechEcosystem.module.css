@@ -1,7 +1,12 @@
-.ecosystem {
+.ecosystem,
+.ecosystemPlaceholder {
   position: relative;
   height: 340px;
+  min-height: 340px;
   margin-bottom: 34px;
+}
+
+.ecosystem {
   overflow: hidden;
   border: 1px solid var(--glass-border-soft);
   border-radius: var(--radius-xl);
@@ -195,14 +200,18 @@
 }
 
 @media (max-width: 1000px) {
-  .ecosystem {
+  .ecosystem,
+  .ecosystemPlaceholder {
     height: 310px;
+    min-height: 310px;
   }
 }
 
 @media (max-width: 700px) {
-  .ecosystem {
+  .ecosystem,
+  .ecosystemPlaceholder {
     height: 440px;
+    min-height: 440px;
   }
 
   .core {
