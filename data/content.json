@@ -51,7 +51,7 @@
     },
     "credentials": {
       "title": "Formal study, continued learning.",
-      "description": "A Computer Science foundation, supported by focused certificates in design, artificial intelligence, and cybersecurity."
+      "description": "A Computer Science foundation, supported by focused certificates in data science, artificial intelligence, programming, and Android development."
     },
     "contact": {
       "title": "Let's build something useful.",
@@ -71,7 +71,7 @@
       "My Sql",
       "UX/UI"
     ],
-    "summary": "I am a Computer Science graduate with professional experience in IT support and a passion for building practical, user-centered software solutions. My skills span IT infrastructure, technical troubleshooting, and full-stack web development. I enjoy turning real-world problems into reliable digital solutions through technology, continuous learning, and innovation.",
+    "summary": "I bring hands-on IT operations experience to building practical web applications, with continuous learning and close attention to how people use them.",
     "about": {
       "lead": "I keep systems running, build practical web applications, and design interfaces that stay out of the way.",
       "paragraphs": [
@@ -126,8 +126,8 @@
     {
       "slug": "birana-1",
       "name": "Birana-ብራና",
-      "category": "IT & Systems",
-      "description": "Free and first invoicing app for Ethiopian businesses. Amharic and English, Ethiopian and Gregorian calendars, VAT, turnover and withholding tax. Runs entirely in the browser with no backend. Your data never leaves your device. project.",
+      "category": "Development",
+      "description": "Free browser-based invoicing app for Ethiopian businesses. Amharic and English, Ethiopian and Gregorian calendars, VAT, turnover and withholding tax. No backend; data stays on your device.",
       "technologies": [
         "HTML",
         "Vanilla JavaScript",
@@ -173,15 +173,21 @@
           "Quick Invoice mode: a 3-step guided flow"
         ],
         "decisions": [
-          "Vanilla HTML, CSS, and JavaScript, no frameworks or dependencies. The app stays small and fast on low-end phones and slow connections. There's no build step and nothing third-party to break or review. No backend. Data lives in the browser's local storage. This protects privacy and removes server costs. The trade-off is that data doesn't sync across devices, so I added backup and restore. Money stored as integer cents. This prevents the rounding errors that floating-point numbers cause when adding tax and discounts. Ethiopian calendar written from scratch using Julian Day Numbers, instead of a library. I could handle leap years and test the conversions myself. Print-to-PDF through the browser's print engine instead of a PDF library. Many libraries render Ge'ez script badly, and the browser's engine handles it correctly. Service worker with network-first caching. The app works offline, but users still get new versions right after an update. Static hosting on Vercel. There's nothing to run on a server, so the site is fast and cheap to host."
+          "Vanilla HTML, CSS, and JavaScript, with no frameworks, dependencies, or build step. The app stays small and fast on low-end phones and slow connections.",
+          "No backend. Data lives in the browser's local storage, with backup and restore because data does not sync across devices.",
+          "Money is stored as integer cents to prevent floating-point rounding errors when adding tax and discounts.",
+          "The Ethiopian calendar was written from scratch using Julian Day Numbers, so leap years and conversions could be tested directly instead of relying on a library.",
+          "Print-to-PDF uses the browser's print engine rather than a PDF library because many libraries render Ge'ez script badly.",
+          "A service worker uses network-first caching so the app works offline and users still get new versions after an update.",
+          "Static hosting on Vercel keeps the site fast and cheap to host because there is nothing to run on a server."
         ],
         "challenges": [
-          "onverting between Ethiopian and Gregorian dates. The Ethiopian calendar has 13 months, and the short last month has 5 or 6 days depending on the year. I built and tested the conversion against known dates and across 20 years of round trips.",
+          "Converting between Ethiopian and Gregorian dates. The Ethiopian calendar has 13 months, and the short last month has 5 or 6 days depending on the year. I built and tested the conversion against known dates and across 20 years of round trips.",
           "Amharic in printed invoices. My first thought was a PDF library, but it couldn't render the script reliably. Using the browser's print engine with a dedicated A4 stylesheet solved it",
           "Recurring invoices without a server. With nothing running in the background, I generate due drafts when the app opens, cap how many are created, and stop generated drafts from creating more. The app says plainly that nothing is sent automatically.",
           "Making it easy to use, not just good-looking. My first redesign was colourful but crowded: too many menu items and too many options on one screen. I rebuilt the layout around fewer choices and measured how many taps the main tasks took."
         ],
-        "outcome": "Birana is a working, installable invoicing app with no dependencies and no backend, deployed at [your live link]. It has automated tests for money calculations (15), the calendar (13), and recurring invoices (6), and all 444 interface strings exist in both English and Amharic. [Add real results here once you have them, such as how many people tried it, any feedback, or a business that used it. Don't add numbers you don't have.]",
+        "outcome": "Birana is a working, installable invoicing app with no dependencies and no backend, deployed at https://birana.vercel.app/. It has automated tests for money calculations (15), the calendar (13), and recurring invoices (6), and all 444 interface strings exist in both English and Amharic.",
         "learnings": "A tool for a specific market has to start from that market's real habits (language, calendar, tax, phones, connectivity), not from a generic template.\nA polished-looking interface can still be hard to use. Counting taps and testing on a real phone showed problems the screenshots hid.\nDoing the numbers and dates first, with tests, made everything built on top of them safer.\nChoosing not to use a backend or libraries was a design decision: it gave privacy and speed, but I had to plan for backup, offline updates, and the lack of sync.\nHonest limits build trust. The app says clearly that it isn't a tax-authority-approved system, and that users should back up their data.\nI still need native Amharic review and a tax professional's check before wider use."
       }
     },
@@ -424,8 +430,8 @@
         "Wireframing",
         "User-Centered Design"
       ],
-      "evidenceLabel": "Counseling design project",
-      "evidenceHref": "#project-high-school-counseling"
+      "evidenceLabel": "Birana case study",
+      "evidenceHref": "#project-birana-1"
     },
     {
       "title": "Development Tools",

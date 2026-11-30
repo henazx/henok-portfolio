@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:i18n": "node scripts/check-translations.ts"
+    "check:i18n": "node scripts/check-translations.ts",
+    "check:links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "lucide-react": "1.76.0",

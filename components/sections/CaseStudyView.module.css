@@ -157,6 +157,14 @@
   margin-top: 14px;
 }
 
+.textLink {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .bullets,
 .challenges {
   display: grid;

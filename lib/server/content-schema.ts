@@ -47,6 +47,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATA_IMAGE_PATTERN =
   /^data:image\/(png|jpe?g|webp|gif|avif);base64,([A-Za-z0-9+/]+={0,2})$/;
+const PLACEHOLDER_PATTERNS = [/\[[^\]]*\]/, /\byour live link\b/i, /\blorem\b/i];
 
 export const MAX_CONTENT_BYTES = 512 * 1024;
 export const MAX_INLINE_IMAGE_BYTES = 2 * 1024 * 1024;
@@ -123,6 +124,11 @@ class Validator {
         this.fail(path, "Required.");
       }
       return trimmed;
+    }
+
+    if (PLACEHOLDER_PATTERNS.some((pattern) => pattern.test(trimmed))) {
+      this.fail(path, "Remove placeholder text before publishing.");
+      return undefined;
     }
 
     if (trimmed.length < (options.min ?? 0)) {

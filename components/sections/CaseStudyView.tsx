@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -56,6 +56,38 @@ function BulletList({ items, t }: { items: string[]; t: Translate }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+const EXTERNAL_URL_PATTERN = /(https:\/\/[^\s<>]+)/g;
+
+function LinkedText({ text, t }: { text: string; t: Translate }) {
+  return (
+    <>
+      {t(text)
+        .split(EXTERNAL_URL_PATTERN)
+        .map((part, index) => {
+          if (!part.startsWith("https://")) return part;
+
+          const trailing = part.match(/[.,;:!?)]+$/)?.[0] ?? "";
+          const url = part.slice(0, part.length - trailing.length);
+
+          return (
+            <Fragment key={`${url}-${index}`}>
+              <a
+                className={styles.textLink}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${url} ${t("(opens in a new tab)")}`}
+              >
+                {url}
+              </a>
+              {trailing}
+            </Fragment>
+          );
+        })}
+    </>
   );
 }
 
@@ -279,7 +311,9 @@ export function CaseStudyView({ slug }: { slug: string }) {
         <div className={styles.sectionGrid}>
           {study.outcome ? (
             <SectionCard eyebrow="Result" title="Outcome" t={t}>
-              <p>{t(study.outcome)}</p>
+              <p>
+                <LinkedText text={study.outcome} t={t} />
+              </p>
             </SectionCard>
           ) : null}
 

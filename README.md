@@ -16,10 +16,12 @@ npm run dev
 Open <http://localhost:3000>.
 
 ```bash
-npm run typecheck  # TypeScript, no emit
-npm run lint       # ESLint
-npm run build      # production build
-npm run start      # serve the production build
+npm run typecheck   # TypeScript, no emit
+npm run lint        # ESLint
+npm run check:i18n  # English/Amharic translation coverage
+npm run check:links # Internal anchors/routes and external links
+npm run build       # production build
+npm run start       # serve the production build
 ```
 
 ---
