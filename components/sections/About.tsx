@@ -71,6 +71,15 @@ export function About() {
           style={{ transitionDelay: "80ms" }}
         >
           <div className={styles.fact}>
+            <dt>{t("Current role")}</dt>
+            <dd>
+              {t(currentRole?.role ?? "")}
+              <span className={styles.factDetail}>
+                {t(currentRole?.organization ?? "")}
+              </span>
+            </dd>
+          </div>
+          <div className={styles.fact}>
             <dt>{t("Based in")}</dt>
             <dd>{t(profile.location)}</dd>
           </div>
@@ -80,15 +89,6 @@ export function About() {
               {t(primaryDegree?.qualification ?? "")}
               <span className={styles.factDetail}>
                 {t(primaryDegree?.institution ?? "")}
-              </span>
-            </dd>
-          </div>
-          <div className={styles.fact}>
-            <dt>{t("Current role")}</dt>
-            <dd>
-              {t(currentRole?.role ?? "")}
-              <span className={styles.factDetail}>
-                {t(currentRole?.organization ?? "")}
               </span>
             </dd>
           </div>

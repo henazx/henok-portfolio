@@ -124,6 +124,7 @@ function ProjectCard({
   t: (text: string) => string;
 }) {
   const hasLinks = Boolean(project.repository || project.demo);
+  const hasSource = Boolean(project.repository?.trim());
   const gallery = [project.image, ...(project.images ?? [])];
   const [activeImage, setActiveImage] = useState(0);
   const activeIndex = Math.min(activeImage, gallery.length - 1);
@@ -179,12 +180,6 @@ function ProjectCard({
           className={styles.image}
         />
         <span className={styles.badge}>{t(project.category)}</span>
-        {project.demo ? (
-          <span className={styles.live}>
-            <span aria-hidden="true" />
-            {t("Live")}
-          </span>
-        ) : null}
         {project.note ? (
           <span className={styles.note}>{t(project.note)}</span>
         ) : null}
@@ -256,6 +251,19 @@ function ProjectCard({
             >
               <ExternalLink aria-hidden="true" />
             </a>
+          ) : null}
+        </div>
+
+        <div className={styles.badges}>
+          {project.demo ? (
+            <span className={`${styles.pill} ${styles.pillLive}`}>
+              <span aria-hidden="true" />
+              {t("Live")}
+            </span>
+          ) : null}
+          {hasSource ? <span className={styles.pill}>{t("Source")}</span> : null}
+          {hasPublishedCaseStudy || hasCaseStudy ? (
+            <span className={styles.pill}>{t("Case study")}</span>
           ) : null}
         </div>
 

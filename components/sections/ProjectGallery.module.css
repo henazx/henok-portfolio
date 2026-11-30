@@ -178,8 +178,7 @@
 }
 
 .badge,
-.note,
-.live {
+.note {
   position: absolute;
   top: 12px;
   z-index: 4;
@@ -206,28 +205,47 @@
   color: var(--text-muted);
 }
 
-.live {
-  right: 12px;
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.pillLive {
   border-color: color-mix(in srgb, var(--success) 32%, transparent);
   background: color-mix(in srgb, #04120d 54%, transparent);
   color: #a7f3d0;
 }
 
-:global(html[data-theme="light"]) .live {
+:global(html[data-theme="light"]) .pillLive {
   border-color: rgba(4, 120, 87, 0.45);
   background: rgba(4, 120, 87, 0.92);
   color: #ecfdf5;
 }
 
-.live span {
+.pillLive span {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 8px var(--success);
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .hoverCue {

@@ -67,13 +67,6 @@ export function Contact() {
                 </dd>
               </div>
               <div className={styles.detail}>
-                <dt>{t("Availability")}</dt>
-                <dd>
-                  <span className={styles.statusDot} aria-hidden="true" />
-                  {t(profile.availability)}
-                </dd>
-              </div>
-              <div className={styles.detail}>
                 <dt>{t("Work style")}</dt>
                 <dd>{t(profile.workPreference)}</dd>
               </div>

@@ -83,12 +83,33 @@
   letter-spacing: -0.015em;
 }
 
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
 .summary {
   max-width: 60ch;
   margin-top: var(--space-4);
   color: var(--text-muted);
   font-size: 1rem;
   line-height: 1.75;
+}
+
+.proof {
+  max-width: 62ch;
+  margin-top: var(--space-3);
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 58%, transparent);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
 .actions {
@@ -100,6 +121,31 @@
 
 .content :global(.social-links) {
   margin-top: var(--space-6);
+}
+
+.cvLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent-hover);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition:
+    color 0.2s var(--ease-smooth),
+    border-color 0.2s var(--ease-smooth);
+}
+
+.cvLink svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cvLink:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .cardWrap {
@@ -187,18 +233,10 @@
   overflow-wrap: anywhere;
 }
 
-.statusLive {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  color: var(--success);
-}
-
 .statusDot {
   width: 7px;
   height: 7px;
   flex: 0 0 auto;
-  margin-top: 6px;
   border-radius: 50%;
   background: currentColor;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 16%, transparent);
@@ -228,7 +266,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .shell {
     grid-template-columns: 1fr;
     gap: var(--space-7);
