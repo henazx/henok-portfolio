@@ -531,9 +531,6 @@ html[data-theme="light"] [data-glow]::after {
   top: -100px;
   left: 16px;
   z-index: var(--z-notification);
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   padding: 0.65rem 1rem;
   background: var(--accent-button);
   color: #ffffff;

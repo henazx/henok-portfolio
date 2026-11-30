@@ -106,10 +106,9 @@
 
 .repoTop a {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   min-width: 0;
-  min-height: 44px;
 }
 
 .repoTop h3 {

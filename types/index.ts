@@ -166,8 +166,6 @@ export interface SiteContent {
     currentFocus?: string;
     positioning: string[];
     summary: string;
-    /** One fact-checked line of evidence shown in the hero. */
-    proofLine?: string;
     about: {
       lead: string;
       paragraphs: string[];

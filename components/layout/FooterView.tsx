@@ -79,6 +79,10 @@ export function FooterView({ profile, navigation }: FooterViewProps) {
               © {year} {t(profile.name)}
               {t(". All rights reserved.")}
             </p>
+            <p className={styles.status}>
+              <span aria-hidden="true" />
+              {t(profile.availability)}
+            </p>
             <a href="#home" className={styles.topLink}>
               {t("Back to top")}
               <ArrowUp aria-hidden="true" />

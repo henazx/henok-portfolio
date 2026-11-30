@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 
 import { useEditor } from "@/components/editor/ContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
@@ -33,6 +33,11 @@ function statusRowsFor(
   t: (text: string) => string,
 ) {
   return [
+    {
+      label: t("Availability"),
+      value: t(profile.availability || "Open to opportunities"),
+      tone: "live" as const,
+    },
     { label: t("Role"), value: t(profile.role) },
     {
       label: t("Focus"),
@@ -67,16 +72,7 @@ export function Hero() {
             {t(profile.headline ?? profile.role)}
           </p>
 
-          <p className={styles.availability}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            {t(profile.availability || "Open to opportunities")}
-          </p>
-
           <p className={styles.summary}>{t(profile.summary)}</p>
-
-          {profile.proofLine ? (
-            <p className={styles.proof}>{t(profile.proofLine)}</p>
-          ) : null}
 
           <div className={styles.actions}>
             <a className="btn btn-primary" href="#projects">
@@ -87,18 +83,17 @@ export function Hero() {
               {t("Contact me")}
               <ArrowRight aria-hidden="true" />
             </a>
+            <a
+              className="btn btn-secondary"
+              href={profile.cv.path}
+              download={profile.cv.fileName}
+            >
+              {t("Download CV")}
+              <Download aria-hidden="true" />
+            </a>
           </div>
 
           <SocialLinks links={socialLinks} className="social-links" />
-
-          <a
-            className={styles.cvLink}
-            href={profile.cv.path}
-            download={profile.cv.fileName}
-          >
-            {t("CV / Résumé")}
-            <ArrowUpRight aria-hidden="true" />
-          </a>
         </div>
 
         <div className={styles.cardWrap} data-animate>
@@ -123,7 +118,16 @@ export function Hero() {
               {statusRows.map((row) => (
                 <div className={styles.statusRow} key={row.label}>
                   <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
+                  <dd
+                    className={
+                      row.tone === "live" ? styles.statusLive : undefined
+                    }
+                  >
+                    {row.tone === "live" ? (
+                      <span className={styles.statusDot} aria-hidden="true" />
+                    ) : null}
+                    {row.value}
+                  </dd>
                 </div>
               ))}
             </dl>

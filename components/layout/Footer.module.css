@@ -65,10 +65,6 @@
 }
 
 .nav a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
   font-size: 0.875rem;
   color: var(--text-muted);
   transition: color 0.2s var(--ease-smooth);
@@ -103,12 +99,30 @@
   font-size: 0.8125rem;
 }
 
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--success) 70%, transparent);
+}
+
 .topLink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  margin-left: auto;
   color: var(--text-muted);
   transition: color 0.2s var(--ease-smooth);
 }
@@ -144,4 +158,8 @@
     gap: 10px 16px;
   }
 
+  .status {
+    order: 3;
+    margin-left: 0;
+  }
 }
