@@ -1,18 +1,34 @@
-import content from "@/data/content.json";
 import amharic from "@/locales/am.json";
 import english from "@/locales/en.json";
-import type { SiteContent } from "@/types";
 
 export type Language = "en" | "am";
 
 export const languages: Language[] = ["en", "am"];
 
+interface EditorTranslation {
+  source?: string;
+  value?: string;
+}
+
+declare global {
+  // Injected by the root layout so client translations can use editor-authored
+  // overrides without sending the entire editable content JSON to every route.
+  var __EDITOR_AMHARIC__: EditorTranslation[] | undefined;
+}
+
+let editorAmharic: Map<string, string> | null = null;
+
 /** Editor-authored translations, keyed by their exact English source text. */
-const editorAmharic = new Map<string, string>();
-for (const entry of (content as SiteContent).translations?.am ?? []) {
-  if (entry?.source && entry.value) {
-    editorAmharic.set(entry.source, entry.value);
+function getEditorAmharic(): Map<string, string> {
+  if (editorAmharic) return editorAmharic;
+
+  editorAmharic = new Map<string, string>();
+  for (const entry of globalThis.__EDITOR_AMHARIC__ ?? []) {
+    if (entry?.source && entry.value) {
+      editorAmharic.set(entry.source, entry.value);
+    }
   }
+  return editorAmharic;
 }
 
 /** True when a string already has a maintained translation in locales/am.json. */
@@ -39,14 +55,15 @@ function warnMissingAmharic(text: string) {
  * unchanged.
  *
  * Copy lives in `locales/en.json` and `locales/am.json` so it can be reviewed
- * and maintained separately from the components. Strings authored in the
- * private editor can be translated there too and are loaded from content.json.
+ * and maintained separately from the components. Editor translations are
+ * injected as a small global by the server layout; the full content JSON is
+ * never shipped to routes that do not render the editor.
  */
 export function translate(text: string, language: Language): string {
   if (language === "en") {
     return (english as Record<string, string>)[text] ?? text;
   }
-  const editorTranslation = editorAmharic.get(text);
+  const editorTranslation = getEditorAmharic().get(text);
   if (editorTranslation) return editorTranslation;
 
   const amharicTranslation = (amharic as Record<string, string>)[text];

@@ -8,25 +8,19 @@ import {
 } from "next/font/google";
 
 import "@/app/globals.css";
+import content from "@/data/content.json";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
-import { LocalizedMetadata } from "@/components/i18n/LocalizedMetadata";
 import { T } from "@/components/i18n/T";
-import { Navbar } from "@/components/layout/Navbar";
-import { BackToTop } from "@/components/layout/BackToTop";
-import { Footer } from "@/components/layout/Footer";
 import { Backdrop } from "@/components/layout/Backdrop";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { PointerGlow } from "@/components/interaction/PointerGlow";
-import { AuthGate } from "@/components/editor/AuthGate";
-import { ContentProvider } from "@/components/editor/ContentProvider";
-import { EditUnlock } from "@/components/editor/EditUnlock";
-import { EditorMount } from "@/components/editor/EditorMount";
 import { education } from "@/data/education";
 import { translate } from "@/lib/i18n/dictionary";
 import { languageAlternates } from "@/lib/i18n/seo";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/site";
 import { skillCategories } from "@/data/skills";
+import type { SiteContent } from "@/types";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -125,6 +119,12 @@ const themeScript = `(function(){try{var root=document.documentElement;var store
 /** Applies the saved or URL language before paint so the correct font loads. */
 const languageScript = `(function(){try{var root=document.documentElement;var fromUrl=new URLSearchParams(window.location.search).get("lang");var stored=localStorage.getItem("henok-portfolio-language");var language=fromUrl==="am"||fromUrl==="en"?fromUrl:stored==="am"?"am":"en";root.lang=language;root.dir="ltr";root.setAttribute("data-language",language);}catch(e){}})();`;
 
+// Editor translations stay in the single content source, but only this small
+// array is handed to the client dictionary. Routes without the editor never
+// receive the full content JSON just to resolve a translated string.
+const editorTranslations = (content as SiteContent).translations?.am ?? [];
+const editorTranslationsScript = `window.__EDITOR_AMHARIC__=${JSON.stringify(editorTranslations).replace(/</g, "\\u003c")};`;
+
 // Derived from the same editable content source as the visible page, rather
 // than duplicating personal details in the layout.
 const [addressLocality, addressCountry] = profile.location
@@ -179,24 +179,18 @@ export default function RootLayout({
         <Script id="language-init" strategy="beforeInteractive">
           {languageScript}
         </Script>
-        <ContentProvider>
-          <LanguageProvider>
-            <LocalizedMetadata />
-            <Backdrop />
-            <ScrollReveal />
-            <PointerGlow />
-            <a className="skip-link" href="#main">
-              <T text="Skip to content" />
-            </a>
-            <Navbar />
-            <main id="main">{children}</main>
-            <Footer />
-            <BackToTop />
-            <EditUnlock />
-            <AuthGate />
-            <EditorMount />
-          </LanguageProvider>
-        </ContentProvider>
+        <Script id="editor-translations-init" strategy="beforeInteractive">
+          {editorTranslationsScript}
+        </Script>
+        <LanguageProvider>
+          <Backdrop />
+          <ScrollReveal />
+          <PointerGlow />
+          <a className="skip-link" href="#main">
+            <T text="Skip to content" />
+          </a>
+          {children}
+        </LanguageProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}

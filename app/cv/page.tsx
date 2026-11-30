@@ -41,6 +41,9 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   const pdfUrl = profile.cv.path;
+  // The built-in PDF viewer injects its toolbar after load. Hiding it keeps the
+  // embedded document from shifting the framed content on first paint.
+  const previewUrl = `${pdfUrl}#toolbar=0`;
   const fileName = profile.cv.fileName || "CV.pdf";
 
   return (
@@ -108,7 +111,7 @@ export default function CvPage() {
           </h2>
           <iframe
             className={styles.frame}
-            src={pdfUrl}
+            src={previewUrl}
             title={localizedName + translate(" — CV / Résumé", "en")}
           />
 

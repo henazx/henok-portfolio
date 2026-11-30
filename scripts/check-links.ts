@@ -94,7 +94,15 @@ function collectCodeLinks(): { links: Link[]; anchors: Set<string> } {
 }
 
 function routeFromAppFile(file: string): string | null {
-  const relative = path.relative(appDir, file).replaceAll(path.sep, "/");
+  const relative = path
+    .relative(appDir, file)
+    .replaceAll(path.sep, "/")
+    .split("/")
+    // Route groups organise layouts without adding a URL segment.
+    .filter((segment) => !/^\(.*\)$/.test(segment))
+    .join("/");
+
+  if (!relative) return null;
 
   if (/^(page|route)\.(tsx|ts|jsx|js)$/.test(relative)) return "/";
 
