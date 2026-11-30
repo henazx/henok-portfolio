@@ -31,13 +31,13 @@
       transparent 68%
     ),
     var(--glass-1-bg);
-  background-position: 50% 50%;
   background-size: 180% 180%;
   box-shadow:
     var(--glass-shadow),
     var(--glass-inner);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  animation: liquidGlassFlow 26s ease-in-out infinite alternate;
   transition:
     border-color var(--duration-base) var(--ease-smooth),
     box-shadow var(--duration-base) var(--ease-smooth);
@@ -312,9 +312,20 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .inner,
   .mobilePanel {
     background: var(--glass-bg-strong);
   }
+}
+
+html[data-document-hidden="true"] .inner {
+  animation-play-state: paused !important;
 }

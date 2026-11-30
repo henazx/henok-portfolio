@@ -1,5 +1,9 @@
 # Step 2 — animation cleanup and five-run Lighthouse medians
 
+> Historical audit. The decorative motion described below was restored
+> afterward at the user's request. The figures remain the Step 2 measurement
+> record, not a claim about the current UI.
+
 ## Scope
 
 This step removes decorative motion that was continuously repainting or

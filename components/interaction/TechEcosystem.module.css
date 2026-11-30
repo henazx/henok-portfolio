@@ -57,6 +57,7 @@
   stroke-width: 1;
   stroke-dasharray: 3 9;
   vector-effect: non-scaling-stroke;
+  animation: flow 26s linear infinite;
 }
 
 .core {
@@ -85,6 +86,7 @@
   inset: -17px;
   border: 1px dashed color-mix(in srgb, var(--accent-cyan) 32%, transparent);
   border-radius: 50%;
+  animation: orbit 42s linear infinite;
 }
 
 .coreDot {
@@ -185,6 +187,18 @@
   left: 15%;
 }
 
+@keyframes flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 1000px) {
   .ecosystem,
   .ecosystemPlaceholder {
@@ -262,6 +276,10 @@
     transition: none;
   }
 
+  .linkGroup line,
+  .coreRing {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {

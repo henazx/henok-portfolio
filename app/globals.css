@@ -669,16 +669,28 @@ html[data-theme="light"] [data-glow]::after {
   box-shadow:
     var(--glass-inner),
     var(--glass-shadow);
+  animation: liquidGlassFlow 26s ease-in-out infinite alternate;
 }
 
 .glass-2 {
   background: var(--glass-2-bg);
   background-position: 50% 50%;
+  animation: liquidGlassFlow 32s ease-in-out infinite alternate-reverse;
 }
 
 .glass-3 {
   background: var(--glass-3-bg);
   box-shadow: var(--glass-inner-soft);
+}
+
+@keyframes liquidGlassFlow {
+  from {
+    background-position: 12% 12%;
+  }
+
+  to {
+    background-position: 88% 88%;
+  }
 }
 
 /* A thin specular line along the top edge, like light catching a bevel. */
@@ -950,6 +962,7 @@ html.reveal-ready [data-reveal].is-revealed {
 
   .glass-1,
   .glass-2 {
+    animation: none;
     background-position: 50% 50%;
   }
 }
